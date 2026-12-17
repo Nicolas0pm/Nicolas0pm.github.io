@@ -16,6 +16,8 @@ export interface Perfil {
   fraseValor: string;
   resumen: string[];
   ubicacion: string;
+  /** Hoja de vida en PDF servida desde public/ */
+  cv: { url: string; tamano: string };
   disponibilidad: string;
   foto: { src: string; alt: string; ancho: number; alto: number };
   email: string;

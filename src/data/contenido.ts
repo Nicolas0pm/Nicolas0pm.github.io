@@ -19,7 +19,8 @@ export const perfil: Perfil = {
     'Estudio octavo semestre de Ingeniería de Software en la Universidad Manuela Beltrán. Me interesan el desarrollo web de punta a punta y la ciberseguridad.',
     'He construido y publicado aplicaciones con JavaScript/TypeScript, Python, PostgreSQL y Docker: desde un ERP con control de permisos hasta una pizarra colaborativa en tiempo real. Tengo certificaciones de Cisco en redes y ethical hacking.',
   ],
-  ubicacion: 'Zipaquirá, Cundinamarca, Colombia',
+  ubicacion: 'Bogotá, Colombia',
+  cv: { url: '/cv/Nicolas-Rodriguez-CV.pdf', tamano: '246 KB' },
   disponibilidad: 'Disponible para práctica profesional',
   foto: {
     src: '/img/foto.webp',

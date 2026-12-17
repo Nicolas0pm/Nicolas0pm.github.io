@@ -94,7 +94,8 @@ test.describe('seguridad', () => {
     }
   });
 
-  test('no publica el teléfono', async ({ page }) => {
+  // El teléfono no aparece en la página; el PDF de la hoja de vida sí lo incluye (decisión del usuario).
+  test('la página no muestra el teléfono', async ({ page }) => {
     expect(await page.content()).not.toContain('tel:');
     const texto = await page.locator('body').innerText();
     expect(texto).not.toMatch(/\+57|\b3\d{2}[\s-]?\d{3}[\s-]?\d{4}\b/);
@@ -137,4 +138,12 @@ test('menú móvil: el foco va del botón a los enlaces y se cierra al salir con
   await page.keyboard.press('Tab');
   for (let i = 0; i < 5; i++) await page.keyboard.press('Tab');
   await expect(boton).toHaveAttribute('aria-expanded', 'false');
+});
+
+test('el botón de CV descarga un PDF existente', async ({ page, request }) => {
+  const enlace = page.locator('.hero__ctas a[download]');
+  await expect(enlace).toHaveAccessibleName(/Descargar CV/);
+  const r = await request.get((await enlace.getAttribute('href'))!);
+  expect(r.status()).toBe(200);
+  expect((await r.body()).subarray(0, 5).toString()).toBe('%PDF-');
 });

@@ -60,6 +60,7 @@ export const ICONOS = {
   menu: svg('<path d="M4 6h16M4 12h16M4 18h16"/>', ' data-icono="abrir"'),
   cerrar: svg('<path d="M18 6 6 18M6 6l12 12"/>', ' data-icono="cerrar"'),
   insignia: svg('<circle cx="12" cy="9" r="6"/><path d="m8.2 13.6-1.7 8.4 5.5-3 5.5 3-1.7-8.4"/>'),
+  descargar: svg('<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>'),
   copiar: svg('<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>'),
   ubicacion: svg('<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>'),
 };
@@ -114,6 +115,11 @@ function cabecera(): string {
 </header>`;
 }
 
+function botonCv(clase: string): string {
+  const { url, tamano } = perfil.cv;
+  return `<a class="${clase}" href="${urlSegura(url)}" download type="application/pdf">${ICONOS.descargar}<span>Descargar CV</span><span class="sr-only"> (PDF, ${esc(tamano)})</span></a>`;
+}
+
 function hero(): string {
   const f = perfil.foto;
   return `
@@ -125,7 +131,8 @@ function hero(): string {
         <p class="hero__titular" data-entrada>${esc(perfil.titular)}</p>
         <p class="hero__frase" data-entrada>${esc(perfil.fraseValor)}</p>
         <div class="hero__ctas" data-entrada>
-          <a class="boton boton--primario" href="#proyectos">Ver proyectos</a>
+          ${botonCv('boton boton--primario')}
+          <a class="boton boton--secundario" href="#proyectos">Ver proyectos</a>
           <a class="boton boton--secundario" href="#contacto">Contacto</a>
         </div>
         <div class="hero__meta" data-entrada>
@@ -252,6 +259,7 @@ function seccionContacto(n: number): string {
         </div>
         <p class="contacto__estado" id="estado-copia" role="status" aria-live="polite"></p>
         <div class="contacto__redes">
+          ${botonCv('boton boton--secundario')}
           ${redes(perfil.enlaces, 'boton boton--secundario')}
         </div>
         <p class="contacto__nota">${ICONOS.ubicacion}<span>${esc(perfil.ubicacion)}</span></p>
@@ -292,7 +300,7 @@ export function jsonLd(): string {
     url: perfil.sitio,
     image: new URL(perfil.foto.src, perfil.sitio).href,
     email: `mailto:${perfil.email}`,
-    address: { '@type': 'PostalAddress', addressLocality: 'Zipaquirá', addressRegion: 'Cundinamarca', addressCountry: 'CO' },
+    address: { '@type': 'PostalAddress', addressLocality: 'Bogotá', addressRegion: 'Bogotá D.C.', addressCountry: 'CO' },
     alumniOf: { '@type': 'CollegeOrUniversity', name: 'Universidad Manuela Beltrán' },
     sameAs: perfil.enlaces.map((e) => e.url),
     knowsAbout: habilidades.flatMap((g) => g.items),
