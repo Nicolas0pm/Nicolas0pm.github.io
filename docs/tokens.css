@@ -1,0 +1,188 @@
+/* Tokens de diseño - Portafolio Nicolás Rodríguez
+   Tema oscuro por defecto. Claro vía prefers-color-scheme o [data-theme="light"].
+   [data-theme="dark"] fuerza oscuro. Contrastes AA verificados (ver docs/diseno.md). */
+
+/* Fuentes autoalojadas (rutas relativas a css/; ajustar si cambia la estructura) */
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/Inter-Variable.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../fonts/JetBrainsMono-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../fonts/JetBrainsMono-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+
+  /* ---- Color: tema oscuro ---- */
+  --color-bg: #0e1116;            /* fondo página */
+  --color-bg-alt: #12161d;        /* secciones alternas */
+  --color-surface: #171c25;       /* tarjetas */
+  --color-surface-2: #1f2632;     /* hover/elevado, chips */
+  --color-border: #2c3544;        /* decorativo (no transmite info) */
+  --color-border-strong: #5b6678; /* bordes de controles: 3.2:1 sobre bg */
+  --color-text: #e8ecf2;          /* 15.6:1 sobre bg */
+  --color-text-muted: #a3adbd;    /* 8.2:1 sobre bg, 6.9:1 sobre surface */
+  --color-accent: #ffb224;        /* ámbar señal: 10.7:1 sobre bg */
+  --color-accent-hover: #ffc95c;
+  --color-accent-active: #e89a00;
+  --color-on-accent: #0e1116;     /* texto sobre accent: 10.7:1 */
+  --color-accent-soft: rgba(255, 178, 36, 0.12); /* fondos tenues, glow */
+  --color-focus: #7cc4ff;         /* anillo de foco azul: 9:1 sobre bg */
+  --color-success: #4ade80;
+  --color-danger: #ff7a7a;
+  --color-overlay: rgba(8, 10, 14, 0.72);
+
+  /* ---- Tipografía ---- */
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  /* Escala fluida (mobile -> desktop) */
+  --fs-xs: clamp(0.75rem, 0.73rem + 0.1vw, 0.8125rem);   /* 12-13 */
+  --fs-sm: clamp(0.875rem, 0.85rem + 0.12vw, 0.9375rem); /* 14-15 */
+  --fs-base: clamp(1rem, 0.97rem + 0.15vw, 1.0625rem);   /* 16-17 */
+  --fs-lg: clamp(1.125rem, 1.07rem + 0.3vw, 1.3125rem);  /* 18-21 */
+  --fs-xl: clamp(1.375rem, 1.25rem + 0.6vw, 1.75rem);    /* 22-28 */
+  --fs-2xl: clamp(1.75rem, 1.5rem + 1.2vw, 2.5rem);      /* 28-40 */
+  --fs-3xl: clamp(2.25rem, 1.7rem + 2.8vw, 4rem);        /* 36-64 */
+
+  --lh-tight: 1.15;
+  --lh-snug: 1.35;
+  --lh-body: 1.65;
+  --ls-tight: -0.02em;
+  --ls-caps: 0.08em;
+
+  /* ---- Espaciado (base 4px) ---- */
+  --space-1: 0.25rem;  /* 4 */
+  --space-2: 0.5rem;   /* 8 */
+  --space-3: 0.75rem;  /* 12 */
+  --space-4: 1rem;     /* 16 */
+  --space-5: 1.5rem;   /* 24 */
+  --space-6: 2rem;     /* 32 */
+  --space-7: 3rem;     /* 48 */
+  --space-8: 4rem;     /* 64 */
+  --space-9: 6rem;     /* 96 */
+  --section-y: clamp(3.5rem, 2.5rem + 5vw, 7rem);
+  --gutter: clamp(1rem, 0.5rem + 2.5vw, 2rem);
+  --container: 72rem;      /* 1152 */
+  --container-narrow: 46rem;
+  --header-h: 4rem;
+  --tap-min: 2.75rem;      /* 44px áreas táctiles */
+
+  /* ---- Radios ---- */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  /* ---- Sombras ---- */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 8px 24px -8px rgba(0, 0, 0, 0.55);
+  --shadow-lg: 0 20px 48px -16px rgba(0, 0, 0, 0.65);
+  --shadow-glow: 0 0 0 1px var(--color-accent), 0 10px 32px -10px rgba(255, 178, 36, 0.35);
+
+  /* ---- Transiciones ---- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --dur-slow: 500ms;
+  --transition-base: var(--dur-base) var(--ease-out);
+  --reveal-distance: 16px;
+
+  /* ---- Capas ---- */
+  --z-header: 50;
+  --z-menu: 60;
+  --z-skip: 100;
+
+  /* ---- Breakpoints (referencia; CSS no admite var() en @media) ----
+     sm 480 | md 768 | lg 1024 | xl 1280 */
+}
+
+/* ---- Tema claro: preferencia del sistema si no hay elección manual ---- */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    color-scheme: light;
+    --color-bg: #fbfaf7;
+    --color-bg-alt: #f3f1ec;
+    --color-surface: #ffffff;
+    --color-surface-2: #ebe8e1;
+    --color-border: #d9d5cc;
+    --color-border-strong: #7a7f89;    /* 3.9:1 sobre bg */
+    --color-text: #14181f;             /* 17:1 */
+    --color-text-muted: #4a5361;       /* 7.6:1 sobre bg */
+    --color-accent: #a24a00;           /* 6.2:1 sobre bg, 6.7:1 sobre blanco */
+    --color-accent-hover: #843b00;
+    --color-accent-active: #6c3000;
+    --color-on-accent: #ffffff;        /* 6.7:1 sobre accent */
+    --color-accent-soft: rgba(162, 74, 0, 0.09);
+    --color-focus: #0b5cad;            /* 6.6:1 */
+    --color-success: #12703a;
+    --color-danger: #b42318;
+    --color-overlay: rgba(251, 250, 247, 0.85);
+    --shadow-sm: 0 1px 2px rgba(20, 24, 31, 0.08);
+    --shadow-md: 0 8px 24px -10px rgba(20, 24, 31, 0.18);
+    --shadow-lg: 0 20px 48px -18px rgba(20, 24, 31, 0.25);
+    --shadow-glow: 0 0 0 1px var(--color-accent), 0 10px 32px -12px rgba(162, 74, 0, 0.35);
+  }
+}
+
+/* ---- Tema claro: elección manual (botón de tema) ---- */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --color-bg: #fbfaf7;
+  --color-bg-alt: #f3f1ec;
+  --color-surface: #ffffff;
+  --color-surface-2: #ebe8e1;
+  --color-border: #d9d5cc;
+  --color-border-strong: #7a7f89;
+  --color-text: #14181f;
+  --color-text-muted: #4a5361;
+  --color-accent: #a24a00;
+  --color-accent-hover: #843b00;
+  --color-accent-active: #6c3000;
+  --color-on-accent: #ffffff;
+  --color-accent-soft: rgba(162, 74, 0, 0.09);
+  --color-focus: #0b5cad;
+  --color-success: #12703a;
+  --color-danger: #b42318;
+  --color-overlay: rgba(251, 250, 247, 0.85);
+  --shadow-sm: 0 1px 2px rgba(20, 24, 31, 0.08);
+  --shadow-md: 0 8px 24px -10px rgba(20, 24, 31, 0.18);
+  --shadow-lg: 0 20px 48px -18px rgba(20, 24, 31, 0.25);
+  --shadow-glow: 0 0 0 1px var(--color-accent), 0 10px 32px -12px rgba(162, 74, 0, 0.35);
+}
+
+/* ---- Movimiento reducido: neutraliza duraciones y desplazamientos ---- */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+    --dur-slow: 0ms;
+    --reveal-distance: 0px;
+  }
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
